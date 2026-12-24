@@ -2,7 +2,6 @@
 import MainHead from '@components/MainHead.astro';
 
 import { SITE_TITLE, SITE_DESCRIPTION, X_ACCOUNT } from 'src/consts';
-import { useTranslations, LOCALES, getLocalePaths, type Lang } from 'src/i18n';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
@@ -10,7 +9,6 @@ import LocaleSelect from '@components/i18n/LocaleSelect.astro';
 
 import '@styles/global.css';
 
-const t = useTranslations(Astro.currentLocale as Lang);
 export interface Props {
 	title?: string;
 	isLandingPage?: boolean;
@@ -19,12 +17,11 @@ export interface Props {
 
 const { isLandingPage, title, description } = Astro.props;
 
-const locale = Astro.currentLocale as Lang;
-const localeTitle = title ? `${title} - ${t(SITE_TITLE)}` : t(SITE_TITLE);
-const localeDescription = description || t(SITE_DESCRIPTION);
+const localeTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
+const localeDescription = description || SITE_DESCRIPTION;
 ---
 
-<html lang={LOCALES[locale].lang || locale} dir={LOCALES[locale].dir || null}>
+<html lang="en">
 	<head>
 		<MainHead title={title} />
 		<meta charset="UTF-8" />
@@ -33,16 +30,6 @@ const localeDescription = description || t(SITE_DESCRIPTION);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
-		{
-			getLocalePaths(Astro.url).map((props) => (
-				<link
-					rel="alternate"
-					hreflang={LOCALES[props.lang].lang || props.lang}
-					href={Astro.site?.origin + props.path}
-				/>
-			))
-		}
-
 		<!-- icon -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" sizes="192x192" href="/android-chrome.png" />
@@ -56,9 +43,9 @@ const localeDescription = description || t(SITE_DESCRIPTION);
 		<meta property="og:description" content={localeDescription} />
 		<meta property="og:image" content={Astro.site + 'ogp.png'} />
 		<meta property="og:url" content={Astro.url} />
-		<meta property="og:locale" content={LOCALES[locale].lang || locale} />
+		<meta property="og:locale" content="en" />
 		<meta name="twitter:card" content="summary" />
-		<meta name="twitter:site" content={t(X_ACCOUNT)} />
+		<meta name="twitter:site" content={X_ACCOUNT} />
 
 		<ClientRouter />
 	</head>

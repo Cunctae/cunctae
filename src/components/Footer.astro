@@ -1,7 +1,6 @@
 ---
-import { useTranslations, type Lang } from "src/i18n";
+import T from '@components/i18n/T.astro';
 
-const t = useTranslations(Astro.currentLocale as Lang);
 ---
 
 <footer class="footer">
@@ -13,25 +12,21 @@ const t = useTranslations(Astro.currentLocale as Lang);
 			<ul class="footer__list">
 				<li class="footer__list-item">
 					<a href="/about">
-						{
-							t({
-								es: 'Acerca',
-								en: 'About',
-								'pt-br': 'Sobre',
-							})
-						}
+						<T
+							es="Acerca"
+							en="About"
+							pt-br="Sobre"
+						/>
 					</a>
 				</li>
 				<li class="footer__list-item">
 					<a href="#">
 
-						{
-							t({
-								es: 'Como trabajamos?',
-								en: 'How we work?',
-								'pt-br': 'Como trabalhamos?',
-							})
-						}
+						<T
+							es="Como trabajamos?"
+							en="How we work?"
+							pt-br="Como trabalhamos?"
+						/>
 					</a>
 				</li>
 			</ul>
@@ -42,13 +37,11 @@ const t = useTranslations(Astro.currentLocale as Lang);
 			<ul class="footer__list">
 				<li class="footer__list-item">
 					<a href="#">
-						{
-							t({
-								es: 'No vendemos, creamos',
-								en: `We don't sell, we create`,
-								'pt-br': 'Não vendemos, criamos',
-							})
-						}
+						<T
+							es="No vendemos, creamos"
+							en="We don't sell, we create"
+							pt-br="Não vendemos, criamos"
+						/>
 					</a>
 				</li>
 			</ul>
@@ -56,13 +49,11 @@ const t = useTranslations(Astro.currentLocale as Lang);
 
 		<div class="footer__column">
 			<h6 class="footer__column-title">
-				{
-					t({
-						es: 'Servicios',
-						en: 'Services',
-						'pt-br': 'Serviços',
-					})
-				}
+				<T
+					es="Servicios"
+					en="Services"
+					pt-br="Serviços"
+				/>
 			</h6>
 			<ul class="footer__list">
 				<li class="footer__list-item">

@@ -1,0 +1,8 @@
+---
+// Translated text: <T en="About" es="Acerca" pt-br="Sobre" />
+import type { Multilingual } from 'src/i18n';
+
+type Props = Multilingual;
+---
+
+{Object.entries(Astro.props).map(([lang, text]) => <span data-t lang={lang}>{text}</span>)}

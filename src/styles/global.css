@@ -1,2 +1,9 @@
 @import 'reset';
 @import 'base';
+
+/* i18n: show only the active language */
+html[lang='en'] [data-t]:not([lang='en']),
+html[lang='es'] [data-t]:not([lang='es']),
+html[lang='pt-br'] [data-t]:not([lang='pt-br']) {
+	display: none;
+}

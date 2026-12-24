@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '@data/config';
+import { LOCALES } from 'src/i18n';
 
 export interface Props {
 	title?: string;
@@ -45,4 +46,28 @@ const {
 			attributeFilter: ['class'],
 		});
 	}
+</script>
+<script is:inline define:vars={{ langs: Object.keys(LOCALES) }}>
+	// Inlined so the right language is applied before the first paint.
+	const applyLang = () => {
+		const browser = navigator.language.toLowerCase();
+		const base = browser.split('-')[0];
+		const lang =
+			[localStorage.selectedLang, browser, base === 'pt' ? 'pt-br' : base].find((l) =>
+				langs.includes(l),
+			) ?? 'en';
+		document.documentElement.lang = lang;
+		document.querySelectorAll('[data-lang-select]').forEach((el) => (el.value = lang));
+		document
+			.querySelectorAll('[data-title-en]')
+			.forEach((el) => (el.title = el.getAttribute(`data-title-${lang}`)));
+	};
+	applyLang();
+	document.addEventListener('DOMContentLoaded', applyLang);
+	document.addEventListener('astro:after-swap', applyLang);
+	document.addEventListener('change', (event) => {
+		if (!event.target.matches('[data-lang-select]')) return;
+		localStorage.selectedLang = event.target.value;
+		applyLang();
+	});
 </script>

@@ -23,7 +23,7 @@ export class ImageSlider {
     this.setupSlider();
   }
 
-  private async setupSlider(): Promise<void> {
+  private setupSlider(): void {
     // container baseline styles
     Object.assign(this.container.style, {
       position: "relative",
@@ -33,9 +33,6 @@ export class ImageSlider {
       inset: "0",
       backdropFilter: "blur(10px)"
     } as Partial<CSSStyleDeclaration>);
-
-    // preload images first to avoid flashes
-    await this.preloadImages();
 
     // create slide elements
     this.createSlides();
@@ -52,26 +49,20 @@ export class ImageSlider {
     this.container.addEventListener("touchend", this.handleTouchEnd.bind(this));
   }
 
-  private async preloadImages(): Promise<void> {
-    const load = (url: string) =>
-      new Promise<void>((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve();
-        img.onerror = () => resolve(); // resolve on error so we don't block
-        img.src = url;
-      });
-    await Promise.all(this.imageUrls.map(load));
+  // Only fetch a slide's image shortly before it is shown.
+  private load(index: number): void {
+    const i = this.normalizeIndex(index);
+    this.slides[i].style.backgroundImage = `url("${this.imageUrls[i]}")`;
   }
 
   private createSlides(): void {
-    this.imageUrls.forEach((url, i) => {
+    this.imageUrls.forEach((_, i) => {
       const slide = document.createElement("div");
       slide.className = "gsap-slide";
       // use cssText to reduce TS style typing friction
       slide.style.cssText = `
         position:absolute;
         top:0;left:0;right:0;bottom:0;
-        background-image:url("${url}");
         background-size:cover;
         background-position:center;
         opacity:${i === 0 ? 1 : 0};
@@ -85,6 +76,8 @@ export class ImageSlider {
   }
 
   private showInitialSlide(): void {
+    this.load(0);
+    this.load(1);
     this.currentIndex = 0;
     this.slides.forEach((s, i) => {
       s.style.opacity = i === 0 ? "1" : "0";
@@ -106,6 +99,10 @@ export class ImageSlider {
 
     const fromIndex = this.currentIndex;
     this.currentIndex = toIndex;
+    this.load(toIndex);
+    this.load(toIndex + 1);
+    // drop the CSS placeholder once the slides take over
+    this.container.style.background = "none";
 
     const prevSlide = this.slides[fromIndex];
     const nextSlide = this.slides[toIndex];
@@ -161,6 +158,7 @@ export class ImageSlider {
     this.touchStartX = e.touches[0].clientX;
     this.touchEndX = this.touchStartX;
     this.stopAutoplay();
+    this.load(this.currentIndex - 1);
   }
 
   private handleTouchMove(e: TouchEvent): void {
@@ -196,18 +194,21 @@ export class ImageSlider {
   }
 }
 
-// ----------------------
-// Usage example
-// ----------------------
 const imageUrls = [
-  "/monk.jpg",
-  "/moon.webp",
-  "/city.jpg",
-  "/desert.jpg",
-  "/art.jpg",
-  "/people.webp",
-  "/architecture.webp",
+  "/gallery/monk.webp",
+  "/gallery/moon.webp",
+  "/gallery/city.webp",
+  "/gallery/desert.webp",
+  "/gallery/art.webp",
+  "/gallery/people.webp",
+  "/gallery/architecture.webp",
 ];
 
-// instantiate
-new ImageSlider(imageUrls, 4000);
+// Runs on first load and after every client-side navigation back to the gallery.
+let slider: ImageSlider | undefined;
+document.addEventListener("astro:page-load", () => {
+  const el = document.getElementById("background-image");
+  if (!el || el.querySelector(".gsap-slide")) return;
+  slider?.destroy();
+  slider = new ImageSlider(imageUrls, 4000);
+});

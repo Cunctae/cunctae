@@ -21,14 +21,6 @@ export default defineConfig({
 		prefetchAll: true,
 	},
 	integrations: [mdx(), sitemap()],
-	i18n: {
-		defaultLocale: 'en',
-		locales: ['en', 'es', 'pt-br'],
-		routing: {
-			prefixDefaultLocale: true,
-			redirectToDefaultLocale: false,
-		},
-	},
 	markdown: {
 		shikiConfig: {
 			theme: 'red',
