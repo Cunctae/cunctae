@@ -10,8 +10,9 @@ export class ImageSlider {
   private touchStartX: number = 0;
   private touchEndX: number = 0;
   private autoplayDelay: number;
+  private loading = false;
 
-  constructor(imageUrls: string[], autoplayDelay = 4000) {
+  constructor(imageUrls: string[], autoplayDelay = 5000) {
     if (!imageUrls || imageUrls.length === 0) {
       throw new Error("ImageSlider requires at least one image URL.");
     }
@@ -93,42 +94,41 @@ export class ImageSlider {
     return ((index % n) + n) % n; // handles negative indices
   }
 
-  private changeImage(index: number): void {
+  private async changeImage(index: number): Promise<void> {
     const toIndex = this.normalizeIndex(index);
-    if (toIndex === this.currentIndex) return; // nothing to do
+    if (this.loading || toIndex === this.currentIndex) return;
 
-    const fromIndex = this.currentIndex;
-    this.currentIndex = toIndex;
+    // never fade in an image that has not arrived yet
+    this.loading = true;
     this.load(toIndex);
+    const img = new Image();
+    img.src = this.imageUrls[toIndex];
+    await img.decode().catch(() => {});
+    this.loading = false;
+
+    const prevSlide = this.slides[this.currentIndex];
+    const nextSlide = this.slides[toIndex];
+    this.currentIndex = toIndex;
     this.load(toIndex + 1);
     // drop the CSS placeholder once the slides take over
     this.container.style.background = "none";
 
-    const prevSlide = this.slides[fromIndex];
-    const nextSlide = this.slides[toIndex];
-
-    // prevent overlapping tweens
-    gsap.killTweensOf([prevSlide, nextSlide]);
-
-    // stack next above prev for smooth overlap
-    nextSlide.style.zIndex = "3";
+    gsap.killTweensOf(this.slides);
+    this.slides.forEach((s) => (s.style.zIndex = "1"));
     prevSlide.style.zIndex = "2";
+    nextSlide.style.zIndex = "3";
 
-    const tl = gsap.timeline({
-      defaults: { duration: 0.9, ease: "power2.inOut" },
-      onComplete: () => {
-        // cleanup: make sure the prev is hidden and behind
-        prevSlide.style.opacity = "0";
-        prevSlide.style.zIndex = "1";
-        nextSlide.style.zIndex = "2";
-        // clear transform property that GSAP might have left
-        gsap.set(prevSlide, { clearProps: "transform" });
-      },
-    });
-
-    // crossfade + subtle scale
-    tl.fromTo(nextSlide, { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1 }, 0)
-      .to(prevSlide, { opacity: 0, scale: 0.97 }, 0);
+    // The new image fades in over the old one, which stays opaque underneath,
+    // so the screen never dips towards black halfway through.
+    gsap
+      .timeline({
+        defaults: { duration: 1.6, ease: "sine.inOut" },
+        onComplete: () => {
+          this.slides.forEach((s) => s !== nextSlide && gsap.set(s, { opacity: 0 }));
+        },
+      })
+      .fromTo(nextSlide, { opacity: 0, scale: 1.04, x: 0 }, { opacity: 1, scale: 1 }, 0)
+      .to(prevSlide, { opacity: 1, x: 0, duration: 0.4 }, 0);
   }
 
   public nextImage(): void {
@@ -210,5 +210,5 @@ document.addEventListener("astro:page-load", () => {
   const el = document.getElementById("background-image");
   if (!el || el.querySelector(".gsap-slide")) return;
   slider?.destroy();
-  slider = new ImageSlider(imageUrls, 4000);
+  slider = new ImageSlider(imageUrls, 5000);
 });
