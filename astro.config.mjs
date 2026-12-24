@@ -13,6 +13,8 @@ const PROD_URL = 'https://cunctae.com';
 export default defineConfig({
 	site: PROD_URL,
 	adapter: cloudflare(),
+	// keep whitespace between inline elements (Astro 7 defaults to JSX rules)
+	compressHTML: true,
 	server: {
 		port: SERVER_PORT,
 		host: true,
