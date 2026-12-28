@@ -4,14 +4,17 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 const SERVER_PORT = 8888;
-const PROD_URL = 'https://cunctae.com';
+const DEFAULT_SITE_URL = 'https://cunctae.com';
+
+// Per-deployment canonical URL (sitemap, canonical tags). Falls back to prod.
+const SITE_URL = process.env.SITE_URL ?? DEFAULT_SITE_URL;
 
 /**
  * This are the current configurations for the project
  * More info: https://astro.build/config
  */
 export default defineConfig({
-	site: PROD_URL,
+	site: SITE_URL,
 	adapter: cloudflare(),
 	// keep whitespace between inline elements (Astro 7 defaults to JSX rules)
 	compressHTML: true,
