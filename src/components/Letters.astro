@@ -100,8 +100,9 @@ const { alt, isLogo } = Astro.props;
 	/* one ink that follows the theme */
 	.letters img {
 		height: clamp(2.25rem, 9vw, 7.5rem);
-		/* soft halo so it reads over any photo */
-		filter: drop-shadow(0 0 14px var(--Background));
+		/* soft halo so it reads over any photo. The zeros match the dark filter below:
+		   without them Safari keeps the letters inverted after switching back to light */
+		filter: invert(0) sepia(0) drop-shadow(0 0 14px var(--Background));
 	}
 
 	:global(:root[data-theme='dark']) .letters img {
