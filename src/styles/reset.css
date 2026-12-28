@@ -40,7 +40,7 @@ ol {
 body {
 	position:relative;
 	overflow-x: hidden;
-	min-height: 100vh;
+	min-height: 100svh; /* the visible screen on phones, or a blank strip shows under the home page */
 }
 
 h1,
