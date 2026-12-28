@@ -44,6 +44,7 @@ const links = [
 	// Pieces enter from above at a random spot and fall, on their own and faster as you
 	// scroll or swipe. The page itself never scrolls.
 	const still = matchMedia('(prefers-reduced-motion: reduce)');
+	const mouse = matchMedia('(pointer: fine)');
 	let target = 0;
 	let travel = 0;
 	let last = performance.now();
@@ -82,8 +83,9 @@ const links = [
 		const layer = document.querySelector<HTMLElement>('.poster-layer');
 		if (layer) {
 			if (layer !== current) start(layer);
-			// hold still while someone is aiming at a piece
-			if (!still.matches && !layer.querySelector('.piece:hover, .piece:focus-visible')) {
+			// hold still while someone is aiming at a piece; not on touch, where a tap leaves :hover stuck
+			const aimed = mouse.matches ? '.piece:hover, .piece:focus-visible' : '.piece:focus-visible';
+			if (!still.matches && !layer.querySelector(aimed)) {
 				target += elapsed * 0.06;
 			}
 			travel += (target - travel) * Math.min(elapsed / 120, 1);
