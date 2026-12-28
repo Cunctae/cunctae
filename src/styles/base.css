@@ -1,63 +1,37 @@
 /* basic page style */
 
 :root {
-	@media (prefers-color-scheme: light) {
-		--Primary-50: #fff1f1;
-		--Primary-300: #ff6b6b;
-		--Primary-600: #e03131;
+	color-scheme: light dark;
 
-		--Black: #000000;
-		--White: #ffffff;
+	--Background: light-dark(#faf5ea, #160e1b);
+	--Surface: light-dark(#f1e7d3, #231729);
+	--Text: light-dark(#24122b, #f3e6c8);
+	--Primary-50: light-dark(#faf5ea, #160e1b);
+	--Primary-300: light-dark(#b8323f, #d9545c);
+	--Primary-600: light-dark(#a80a00, #f0676b);
+	--On-primary: light-dark(#fdf6e6, #1b0b10);
+	--Neutral-50: light-dark(#faf5ea, #160e1b);
+	--Neutral-300: light-dark(#d8c9b0, #46324f);
+	--Neutral-600: light-dark(#5f4f63, #bfaec3);
 
-		--Error-50: #fff5f5;
-		--Error-300: #fa5252;
-		--Error-600: #e03131;
+	--Black: #000000;
+	--White: #ffffff;
 
-		--Info-50: #e7f5ff;
-		--Info-300: #339af0;
-		--Info-600: #1c7ed6;
+	--Error-50: light-dark(#fff5f5, #2b1111);
+	--Error-300: light-dark(#fa5252, #ff6b6b);
+	--Error-600: light-dark(#e03131, #fa5252);
 
-		--Neutral-50: #f8f9fa;
-		--Neutral-300: #adb5bd;
-		--Neutral-600: #495057;
+	--Info-50: light-dark(#e7f5ff, #0b1b35);
+	--Info-300: light-dark(#339af0, #4dabf7);
+	--Info-600: light-dark(#1c7ed6, #339af0);
 
-		--Warning-50: #fff9db;
-		--Warning-300: #ffd43b;
-		--Warning-600: #f08c00;
+	--Warning-50: light-dark(#fff9db, #332600);
+	--Warning-300: #ffd43b;
+	--Warning-600: #f08c00;
 
-		--Success-50: #ebfbee;
-		--Success-300: #40c057;
-		--Success-600: #2b8a3e;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		--Primary-50: #2b1216;
-		--Primary-300: #ff6b6b;
-		--Primary-600: #fa5252;
-
-		--Black: #000000;
-		--White: #ffffff;
-
-		--Error-50: #2b1111;
-		--Error-300: #ff6b6b;
-		--Error-600: #fa5252;
-
-		--Info-50: #0b1b35;
-		--Info-300: #4dabf7;
-		--Info-600: #339af0;
-
-		--Neutral-50: #212529;
-		--Neutral-300: #495057;
-		--Neutral-600: #adb5bd;
-
-		--Warning-50: #332600;
-		--Warning-300: #ffd43b;
-		--Warning-600: #f08c00;
-
-		--Success-50: #0b2614;
-		--Success-300: #40c057;
-		--Success-600: #2b8a3e;
-	}
+	--Success-50: light-dark(#ebfbee, #0b2614);
+	--Success-300: #40c057;
+	--Success-600: #2b8a3e;
 
 	/* Font sizes */
 
@@ -72,7 +46,20 @@
 
 	line-height: 1.6;
 
-	font-family: "Times New Roman", Times, serif;
+	font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+body {
+	background: var(--Background);
+	color: var(--Text);
 }
 
 h1 {

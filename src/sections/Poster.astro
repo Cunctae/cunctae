@@ -1,0 +1,221 @@
+---
+// The one-screen home page: the brand, work floating around it and a bar of links.
+import T from '@components/i18n/T.astro';
+import { projects } from "@data/projects";
+import Motto from '@components/Motto.astro';
+
+
+const links = [
+	{ href: '/work', label: { en: 'Work', es: 'Trabajos', 'pt-br': 'Trabalhos' } },
+	{ href: '/projects', label: { en: 'Projects', es: 'Proyectos', 'pt-br': 'Projetos' } },
+	{ href: '/about', label: { en: 'About', es: 'Acerca', 'pt-br': 'Sobre' } },
+	{ href: 'mailto:cunctae@gmail.com', label: { en: 'Contact', es: 'Contacto', 'pt-br': 'Contato' } },
+];
+
+---
+
+<div class="poster-layer">
+	<Motto />
+	{
+		projects.map((project) => (
+			<a class="piece" href={project.href ?? '/projects'}>
+				<img src={project.logo} alt="" />
+				<span>{project.name} ↗</span>
+			</a>
+		))
+	}
+
+	<div class="bottom">
+		<nav>
+			{
+				links.map((link) => (
+					<a href={link.href}>
+						<T {...link.label} />
+						<span aria-hidden="true">↗</span>
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</div>
+
+
+<script>
+	// Pieces enter from above at a random spot and fall, on their own and faster as you
+	// scroll or swipe. The page itself never scrolls.
+	const still = matchMedia('(prefers-reduced-motion: reduce)');
+	let target = 0;
+	let travel = 0;
+	let last = performance.now();
+	let touchY = 0;
+
+	addEventListener('wheel', (event) => (target += Math.abs(event.deltaY)), { passive: true });
+	addEventListener('touchstart', (event) => (touchY = event.touches[0].clientY), { passive: true });
+	addEventListener(
+		'touchmove',
+		(event) => {
+			const y = event.touches[0].clientY;
+			target += Math.abs(touchY - y) * 2;
+			touchY = y;
+		},
+		{ passive: true },
+	);
+
+	type Drop = { slot: number; jitter: number; round: number; x: number };
+	let current: HTMLElement | null = null;
+	let drops = new Map<HTMLElement, Drop>();
+
+	// a new set of pieces (first visit, or back on the home page) starts from the top
+	const start = (layer: HTMLElement) => {
+		current = layer;
+		const pieces = [...layer.querySelectorAll<HTMLElement>('.piece')];
+		const order = pieces.map((_, i) => i).sort(() => Math.random() - 0.5);
+		drops = new Map(pieces.map((p, i) => [p, { slot: order[i], jitter: Math.random(), round: -1, x: 0 }]));
+		target = travel = 0;
+		// reduced motion: no self-movement, so begin with them already on screen
+		if (still.matches) target = travel = layer.clientHeight;
+	};
+
+	const frame = (now: number) => {
+		const elapsed = Math.min(now - last, 100);
+		last = now;
+		const layer = document.querySelector<HTMLElement>('.poster-layer');
+		if (layer) {
+			if (layer !== current) start(layer);
+			// hold still while someone is aiming at a piece
+			if (!still.matches && !layer.querySelector('.piece:hover, .piece:focus-visible')) {
+				target += elapsed * 0.06;
+			}
+			travel += (target - travel) * Math.min(elapsed / 120, 1);
+
+			const tallest = Math.max(...[...drops.keys()].map((p) => p.offsetHeight));
+			// room for every piece one under another, so they never overlap
+			const loop = Math.max(layer.clientHeight + tallest, drops.size * (tallest + 40));
+			const gap = loop / drops.size;
+
+			drops.forEach((drop, piece) => {
+				const fallen = travel - drop.slot * gap - drop.jitter * (gap - tallest);
+				const round = Math.floor(fallen / loop);
+				if (fallen >= 0 && round !== drop.round) {
+					drop.round = round;
+					const width = Math.max(piece.offsetWidth, piece.querySelector('span')!.offsetWidth);
+					drop.x = Math.random() * (layer.clientWidth - width);
+				}
+				// negative = still waiting above the screen
+				const y = fallen < 0 ? -tallest * 2 : (fallen % loop) - piece.offsetHeight;
+				piece.style.translate = `${drop.x}px ${y}px`;
+				piece.style.visibility = 'visible';
+			});
+		}
+		requestAnimationFrame(frame);
+	};
+	requestAnimationFrame(frame);
+</script>
+
+<style>
+	.poster-layer {
+		position: absolute;
+		inset: 0;
+		z-index: 999; /* just under the letters */
+		pointer-events: none;
+	}
+
+	a {
+		text-decoration: none;
+		word-break: normal;
+		pointer-events: auto;
+	}
+
+	.piece {
+		/* the site animates every link, which would slide a wrapping piece back up */
+		transition: scale 0.2s;
+		top: 0;
+		left: 0;
+		visibility: hidden;
+		position: absolute;
+		width: clamp(96px, 11vw, 160px);
+	}
+
+	.piece img {
+		width: 100%;
+		aspect-ratio: 1;
+	}
+
+	.piece span {
+		display: inline-block;
+		white-space: nowrap;
+		padding: 0.3rem 0.6rem;
+		background: #160e1b;
+		color: #fdf6e6;
+		font-size: var(--Body-14);
+		font-weight: 600;
+	}
+
+	.piece:hover {
+		scale: 1.05;
+	}
+
+
+
+	.bottom {
+		position: absolute;
+		inset: auto 0 0;
+		background: var(--Background);
+		border-top: 1px solid var(--Text);
+		pointer-events: auto;
+	}
+
+	nav {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	nav a {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 1.25rem 1.5rem;
+		border-right: 1px solid var(--Text);
+		font-size: var(--H3);
+		font-weight: 600;
+	}
+
+	nav a:hover {
+		background: var(--Text);
+		color: var(--Background);
+	}
+
+	nav a:last-child {
+		border-right: 0;
+	}
+
+
+
+	/* no elastic page bounce on trackpads and phones */
+	:global(html:has(.poster-layer)) {
+		overscroll-behavior: none;
+	}
+
+	/* keep the bar inside the visible screen on phones */
+	:global(#background-image:has(.poster-layer)) {
+		height: 100svh !important;
+	}
+
+	@media (max-width: 768px) {
+		nav {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		nav a {
+			padding: 0.8rem 1rem;
+			font-size: var(--Body-18);
+			border-bottom: 1px solid var(--Text);
+		}
+
+		nav a:nth-child(even) {
+			border-right: 0;
+		}
+
+
+	}
+</style>

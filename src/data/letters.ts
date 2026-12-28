@@ -1,10 +1,10 @@
-import c from '@assets/letters/c.svg';
-import u from '@assets/letters/u.svg';
-import n from '@assets/letters/n.svg';
-import c1 from '@assets/letters/c-1.svg';
-import t from '@assets/letters/t.svg';
-import a from '@assets/letters/a.svg';
-import e from '@assets/letters/e.svg';
+import c from '@assets/letters/mono/c.svg';
+import u from '@assets/letters/mono/u.svg';
+import n from '@assets/letters/mono/n.svg';
+import c1 from '@assets/letters/mono/c-1.svg';
+import t from '@assets/letters/mono/t.svg';
+import a from '@assets/letters/mono/a.svg';
+import e from '@assets/letters/mono/e.svg';
 
 export interface Letter {
 	id: string;

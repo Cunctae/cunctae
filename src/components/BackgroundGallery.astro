@@ -9,6 +9,21 @@
 <script src="../scripts/backgroundImage.ts"></script>
 
 <style>
+	/* theme wash over the photos, fading into the page colour below */
+	#background-image {
+		position: relative;
+	}
+
+	#background-image::after {
+		--wash: light-dark(rgb(250 245 234 / 0.22), rgb(22 14 27 / 0.55));
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 4; /* above the slides, below the letters */
+		pointer-events: none;
+		background: linear-gradient(var(--wash) 65%, var(--Background));
+	}
+
 	#background-image {
 		width: 100vw;
 		height: 100vh;

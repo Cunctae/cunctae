@@ -11,35 +11,36 @@ import { LOCALES } from 'src/i18n';
 </label>
 
 <style>
+	/* same dark glass circle as the theme button next to it */
 	.locale-select {
-		position: fixed;
-		bottom: 25px;
-		right: 10px;
-		cursor: pointer;
 		display: flex;
 		align-items: center;
-		margin-right: 1rem;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		box-sizing: border-box;
+		position: relative;
+		z-index: 10;
 		border-radius: 50%;
+		border: 1px solid rgb(253 246 230 / 0.2);
+		background: rgb(22 14 27 / 0.8);
+		backdrop-filter: blur(10px);
 	}
 
+	/* padding rather than a fixed height: a select does not centre its own text */
 	.locale-select-items {
 		all: unset;
-		background-color: var(--Neutral-600);
-		border: none;
-		height: 25px;
-		font-size: 25px;
-		border-radius: 50%;
-		border: solid 2px var(--Neutral-50);
-		padding: 0.5rem;
-		line-height: 95%;
-		cursor: pointer;
-		transition: all 0.3s ease;
+		width: 100%;
+		padding: 0.6rem 0;
+		line-height: 1.25rem;
+		font-size: 1.25rem;
 		text-align: center;
+		text-align-last: center;
+		border-radius: 50%;
+		cursor: pointer;
 	}
 
-	.locale-select-items:hover {
-		box-shadow: 4px 4px 0 black;
-		transform: translateX(-4px);
-		box-shadow: 0px 0px 10px var(--Neutral-50);
+	.locale-select-items:focus-visible {
+		outline: 2px solid #fdf6e6;
 	}
 </style>

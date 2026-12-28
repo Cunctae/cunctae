@@ -1,0 +1,132 @@
+---
+// The areas we have explored, each with what came out of it.
+import T from '@components/i18n/T.astro';
+import { projects } from '@data/projects';
+
+// the original colour lettering of the wordmark
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/letters/*.svg', { eager: true });
+const lettering = ['c', 'u', 'n', 'c-1', 't', 'a', 'e'].map((name) => files[`../assets/letters/${name}.svg`].default.src);
+
+const pieces = [
+	{
+		images: ['/pottery/pottery.jpg'],
+		title: { en: 'Pottery', es: 'Cerámica', 'pt-br': 'Cerâmica' },
+		text: { en: 'Bowls and vases in dark clay.', es: 'Cuencos y floreros en barro oscuro.', 'pt-br': 'Tigelas e vasos em barro escuro.' },
+	},
+	{
+		images: ['/poetry/poetry.jpeg'],
+		title: { en: 'Poetry', es: 'Poesía', 'pt-br': 'Poesia' },
+		text: { en: 'Poems written by hand in a notebook.', es: 'Poemas escritos a mano en un cuaderno.', 'pt-br': 'Poemas escritos à mão em um caderno.' },
+	},
+	{
+		images: ['/sewing/sewing.jpg', '/sewing/sewing-2.jpg', '/sewing/sewing-3.jpg'],
+		title: { en: 'Sewing', es: 'Costura', 'pt-br': 'Costura' },
+		text: { en: 'A coin purse stitched from a baseball sleeve.', es: 'Un monedero cosido a partir de una manga de béisbol.', 'pt-br': 'Um porta-moedas costurado a partir de uma manga de beisebol.' },
+	},
+];
+---
+
+<section class="section">
+	<h1><T en="Areas we have explored" es="Áreas que hemos explorado" pt-br="Áreas que já exploramos" /></h1>
+	<p>
+		<T
+			en="Cunctae is where we try new things. They don't have to be code, and nobody has to ask for them."
+			es="Cunctae es donde probamos cosas nuevas. No tienen que ser código ni hace falta que alguien las pida."
+			pt-br="Cunctae é onde experimentamos coisas novas. Não precisam ser código nem que alguém as peça."
+		/>
+	</p>
+	{
+		pieces.map((piece) => (
+			<article>
+				<hr class="separator separator--horizontal" />
+				<h2>
+					<T {...piece.title} />
+				</h2>
+				<p>
+					<T {...piece.text} />
+				</p>
+				<div class="photos">
+					{piece.images.map((src) => (
+						<img src={src} alt={piece.title.en} loading="lazy" />
+					))}
+				</div>
+			</article>
+		))
+	}
+	<article>
+		<hr class="separator separator--horizontal" />
+		<h2><T en="Design" es="Diseño" pt-br="Design" /></h2>
+		<p><T en="Lettering for our own name." es="Letras para nuestro propio nombre." pt-br="Letras para o nosso próprio nome." /></p>
+		<div class="lettering" role="img" aria-label="Cunctae">
+			{lettering.map((src) => <img src={src} alt="" />)}
+		</div>
+	</article>
+	<article>
+		<hr class="separator separator--horizontal" />
+		<h2><T en="Web and code" es="Web y código" pt-br="Web e código" /></h2>
+		<ul>
+			{
+				projects.map((project) => (
+					<li>
+						<a class="card" href={project.href ?? "/projects"}>
+							<img src={project.logo} alt="" width="96" height="96" />
+							{project.name}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</article>
+</section>
+
+<style>
+	article {
+		margin-top: 2.5rem;
+	}
+
+	.photos {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.photos img {
+		width: 100%;
+		max-height: 60vh;
+		object-fit: cover;
+		border-radius: 0.75rem;
+	}
+
+	/* a piece with one photo does not need the whole page */
+	.photos img:only-child {
+		max-width: 640px;
+	}
+
+	.lettering {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1rem;
+	}
+
+	.lettering img {
+		height: clamp(2.5rem, 9vw, 7rem);
+	}
+
+	ul {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		margin-top: 1rem;
+	}
+
+	a {
+		flex-direction: column;
+		gap: 0.5rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+</style>

@@ -10,58 +10,42 @@ import T from '@components/i18n/T.astro';
 		<div class="footer__column">
 			<h6 class="footer__column-title">Cunctae</h6>
 			<ul class="footer__list">
-				<li class="footer__list-item">
-					<a href="/about">
-						<T
-							es="Acerca"
-							en="About"
-							pt-br="Sobre"
-						/>
-					</a>
-				</li>
-				<li class="footer__list-item">
-					<a href="#">
+				<li class="footer__list-item"><a href="/"><T en="Home" es="Inicio" pt-br="Início" /></a></li>
+				<li class="footer__list-item"><a href="/work"><T en="Work" es="Trabajos" pt-br="Trabalhos" /></a></li>
+				<li class="footer__list-item"><a href="/projects"><T en="Projects" es="Proyectos" pt-br="Projetos" /></a></li>
+				<li class="footer__list-item"><a href="/about"><T en="About" es="Acerca" pt-br="Sobre" /></a></li>
+			</ul>
+		</div>
 
-						<T
-							es="Como trabajamos?"
-							en="How we work?"
-							pt-br="Como trabalhamos?"
-						/>
-					</a>
-				</li>
+		<div class="footer__column">
+			<h6 class="footer__column-title"><T en="Projects" es="Proyectos" pt-br="Projetos" /></h6>
+			<ul class="footer__list">
+				<li class="footer__list-item"><a href="https://ui.cunctae.com">Cunctum UI</a></li>
+				<li class="footer__list-item"><a href="https://storybook.cunctae.com">Storybook</a></li>
+				<li class="footer__list-item"><a href="https://github.com/Cunctae/forma">Forma</a></li>
+				<li class="footer__list-item"><a href="https://github.com/Cunctae/tessera">Tessera</a></li>
 			</ul>
 		</div>
 
 		<div class="footer__column">
 			<h6 class="footer__column-title">Legal</h6>
 			<ul class="footer__list">
-				<li class="footer__list-item">
-					<a href="#">
-						<T
-							es="No vendemos, creamos"
-							en="We don't sell, we create"
-							pt-br="Não vendemos, criamos"
-						/>
-					</a>
-				</li>
+				<li class="footer__list-item"><a href="/privacy"><T en="Privacy Policy" es="Política de privacidad" pt-br="Política de Privacidade" /></a></li>
+				<li class="footer__list-item"><a href="/terms"><T en="Terms of Use" es="Términos de uso" pt-br="Termos de Uso" /></a></li>
 			</ul>
 		</div>
 
 		<div class="footer__column">
-			<h6 class="footer__column-title">
-				<T
-					es="Servicios"
-					en="Services"
-					pt-br="Serviços"
-				/>
-			</h6>
+			<h6 class="footer__column-title"><T en="Contact" es="Contacto" pt-br="Contato" /></h6>
 			<ul class="footer__list">
-				<li class="footer__list-item">
-					<a href="mailto:cunctae@gmail.com"> cunctae@gmail.com </a>
-				</li>
+				<li class="footer__list-item"><a href="mailto:cunctae@gmail.com">cunctae@gmail.com</a></li>
+				<li class="footer__list-item"><a href="https://www.instagram.com/cunctae/">Instagram</a></li>
+				<li class="footer__list-item"><a href="https://github.com/Cunctae">GitHub</a></li>
 			</ul>
 		</div>
 	</div>
+
+	<p class="footer__tagline"><T en="We don't sell, we create" es="No vendemos, creamos" pt-br="Não vendemos, criamos" /></p>
 
 	<div class="footer__logo-wrapper">
 		<hr class="footer__horizontal-rule" />
@@ -76,72 +60,66 @@ import T from '@components/i18n/T.astro';
 	.footer {
 		position: sticky;
 		top: 100vh;
-		width: 100%;
-		text-align: center;
-		padding-block: 2rem;
-		background-color: var(--Primary-300);
-		color: var(--Primary-50);
+		margin-top: 96px;
+		padding: 4rem max(20px, 50% - 580px) 2rem;
+		border-top: 1px solid var(--Neutral-300);
+		background-color: var(--Surface);
+		color: var(--Text);
+	}
 
-		padding-left: 5rem;
-		padding-right: 5rem;
+	.footer > hr {
+		display: none;
 	}
 
 	.footer__columns {
-		display: flex;
-		justify-content: space-evenly;
-		padding-top: 5rem;
-		padding-bottom: 96px;
-
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 2rem;
 	}
-	.footer__column {}
+
 	.footer__column-title {
 		font-size: var(--Body-16);
-		color: var(--Black);
-		font-style: oblique;
-	}
-	.footer__list-item a{
-		font-size: var(--Body-16);
-		font-weight: 100;
-		text-decoration: none;
-		color: var(--Black);
+		margin-bottom: 0.75rem;
 	}
 
-	.footer__list-item:hover a{
-		color: var(--White);
+	.footer__list {
+		list-style: none;
+	}
+
+	.footer__list-item a {
+		font-size: var(--Body-14);
+		text-decoration: none;
+		color: var(--Neutral-600);
+	}
+
+	.footer__list-item a:hover {
+		color: var(--Primary-600);
+	}
+
+	.footer__tagline {
+		margin: 3rem 0 1rem;
+		font-size: var(--Body-14);
 	}
 
 	.footer__logo-wrapper {
 		display: flex;
-		width: 100%;
-		align-items: center;
+		flex-direction: column;
+		gap: 1rem;
 	}
 
 	.footer__logo {
-		margin: 0 1rem;
-		text-wrap: nowrap;
-		font-weight: bold;
-		opacity: 0.5;
-		transition-property: color;
-		transition-duration: 0.3s;
-		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		font-size: var(--Body-14);
 		text-decoration: none;
-		color: var(--Black);
-	}
-
-	.footer__logo:hover {
-		color: var(--White);
+		color: var(--Neutral-600);
 	}
 
 	.footer__horizontal-rule {
-		margin: 0;
 		width: 100%;
-		border-color: rgb(255 255 255 / 1, 1));
-		opacity: 0.2;
+		border: 0;
+		border-top: 1px solid var(--Neutral-300);
 	}
 
-	@media (max-width: 768px) {
-		.footer__columns {
-			flex-direction: column;
-			gap: 1rem;	}
+	.footer__logo-wrapper hr:last-child {
+		display: none;
 	}
 </style>

@@ -2,10 +2,12 @@
 import BackgroundGallery from '@components/BackgroundGallery.astro';
 import Letters from '@components/Letters.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import Poster from '../sections/Poster.astro';
 ---
 
-<BaseLayout isLandingPage>
+<BaseLayout>
 	<BackgroundGallery transition:persist>
-		<Letters alt='Cunctae' isLogo/>
+		<Letters alt="Cunctae" isLogo />
+		<Poster />
 	</BackgroundGallery>
 </BaseLayout>

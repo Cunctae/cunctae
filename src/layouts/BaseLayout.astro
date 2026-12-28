@@ -5,7 +5,6 @@ import { SITE_TITLE, SITE_DESCRIPTION, X_ACCOUNT } from 'src/consts';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
-import LocaleSelect from '@components/i18n/LocaleSelect.astro';
 
 import '@styles/global.css';
 
@@ -23,23 +22,20 @@ const localeDescription = description || SITE_DESCRIPTION;
 
 <html lang="en">
 	<head>
-		<MainHead title={title} />
-		<meta charset="UTF-8" />
+		<MainHead />
 		<title>{localeTitle}</title>
 		<meta name="description" content={localeDescription} />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
-		<!-- icon -->
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" sizes="192x192" href="/android-chrome.png" />
-		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<!-- icon (the other favicons live in MainHead) -->
+		<link rel="icon" sizes="192x192" href="/manifest/icon192.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/manifest/apple-touch-icon.png" />
 		<meta name="color-scheme" content="light dark" />
 
 		<!-- OGP -->
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={localeTitle} />
-		<meta property="og:site_name" content={localeTitle} />
+		<meta property="og:site_name" content={SITE_TITLE} />
 		<meta property="og:description" content={localeDescription} />
 		<meta property="og:image" content={Astro.site + 'ogp.png'} />
 		<meta property="og:url" content={Astro.url} />
@@ -54,7 +50,6 @@ const localeDescription = description || SITE_DESCRIPTION;
 
 		<slot />
 
-		{!isLandingPage && <Footer />}
-		{!isLandingPage && <LocaleSelect />}
+		{!isLandingPage && Astro.url.pathname !== '/' && <Footer />}
 	</body>
 </html>

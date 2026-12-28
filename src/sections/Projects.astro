@@ -1,0 +1,44 @@
+---
+import T from '@components/i18n/T.astro';
+import { projects } from "@data/projects";
+
+---
+
+<section class="section">
+	<h1><T en="Out in the open" es="A la vista de todos" pt-br="Aberto para todos" /></h1>
+	<p>
+		<T
+			en="What we are building, much of it free for anyone to use."
+			es="Lo que estamos construyendo, mucho de ello libre para quien lo quiera usar."
+			pt-br="O que estamos construindo, muito disso livre para quem quiser usar."
+		/>
+	</p>
+	<div class="tiles">
+		{
+			projects.map((project) => (
+				<a class="card" href={project.href}>
+					<img src={project.logo} alt="" width="96" height="96" />
+					<div class="card__content">
+						<h3>{project.name}{project.href && " ↗"}</h3>
+						{!project.href && <span class="badge"><T en="In development" es="En desarrollo" pt-br="Em desenvolvimento" /></span>}
+						<p>
+							<T {...project.text} />
+						</p>
+					</div>
+				</a>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	a {
+		text-decoration: none;
+		word-break: normal;
+	}
+
+
+	a.card:hover {
+		border-color: var(--Primary-600);
+	}
+</style>

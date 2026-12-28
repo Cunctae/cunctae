@@ -1,3 +1,5 @@
+@import '@fontsource-variable/inter';
+@import '@cunctae/cunctum-ui/style.css';
 @import 'reset';
 @import 'base';
 
@@ -6,4 +8,64 @@ html[lang='en'] [data-t]:not([lang='en']),
 html[lang='es'] [data-t]:not([lang='es']),
 html[lang='pt-br'] [data-t]:not([lang='pt-br']) {
 	display: none;
+}
+
+/* landing page sections */
+.section {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 96px 20px 0;
+}
+
+.section > h1,
+.section > h2 {
+	font-size: clamp(2rem, 5vw, 3.5rem);
+	line-height: 1.1;
+}
+
+.section > p {
+	max-width: 34rem;
+	color: var(--Neutral-600);
+}
+
+.page > .section:first-child {
+	padding-top: 140px;
+}
+
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+
+/* cunctum-ui fixes these to black and white: follow the theme instead */
+.card {
+	background-color: var(--Surface);
+	border-color: var(--Text);
+}
+
+.badge {
+	align-self: flex-start;
+	border-color: var(--Text);
+	color: var(--Text);
+}
+
+.tiles .card {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+/* only cards that lead somewhere react to the pointer */
+.card:not([href]):hover {
+	transform: none;
+	box-shadow: none;
+	cursor: auto;
+}
+
+.button--outlined {
+	background-color: var(--Surface);
+	border-color: var(--Text);
+	color: var(--Text);
 }

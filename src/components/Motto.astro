@@ -1,0 +1,52 @@
+---
+// The spinning motto in the top left corner of the home page.
+import T from '@components/i18n/T.astro';
+
+const motto = { en: "We don't sell, we create", es: 'No vendemos, creamos', 'pt-br': 'Não vendemos, criamos' };
+---
+
+<div class="motto">
+	{
+		Object.entries(motto).map(([lang, text]) => (
+			<svg data-t lang={lang} viewBox="0 0 120 120" role="img" aria-label={text}>
+				<path id={`ring-${lang}`} d="M60 14a46 46 0 1 1-.1 0" fill="none" style="fill: none" />
+				<text>
+					<textPath href={`#ring-${lang}`} textLength="286">
+						{text} ·
+					</textPath>
+				</text>
+			</svg>
+		))
+	}
+</div>
+
+<style>
+	/* mirrors the switches in the opposite corner; falling pieces pass under it */
+	.motto {
+		position: absolute;
+		left: 1rem;
+		top: 1rem;
+		z-index: 1;
+		width: clamp(72px, 10vw, 130px);
+		pointer-events: none;
+		filter: drop-shadow(1px 1px 3px rgb(22 14 27 / 0.9));
+		animation: spin 18s linear infinite;
+	}
+
+	svg {
+		width: 100%;
+	}
+
+	text {
+		font-size: 11px;
+		font-weight: 700;
+		text-transform: uppercase;
+		fill: #fdf6e6;
+	}
+
+	@keyframes spin {
+		to {
+			rotate: 1turn;
+		}
+	}
+</style>

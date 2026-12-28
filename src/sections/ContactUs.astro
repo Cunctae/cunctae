@@ -1,23 +1,37 @@
 ---
-
+import T from '@components/i18n/T.astro';
 ---
 
 <section class="contact-us">
-		<h2>Let's talk about your cunctae
-		</h2>
+	<h2>
+		<T
+			en="Let's talk about your cunctae"
+			es="Hablemos de tu cunctae"
+			pt-br="Vamos falar sobre o seu cunctae"
+		/>
+	</h2>
 
-		<p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-	<button></button>
+	<p>
+		<T
+			en="Want to collaborate or be part of the team? Just text us!"
+			es="¿Quieres colaborar o ser parte del equipo? ¡Escríbenos!"
+			pt-br="Quer colaborar ou fazer parte da equipe? Escreva para nós!"
+		/>
+	</p>
+	<a class="button button--outlined button--large" href="mailto:cunctae@gmail.com">
+		<T en="Write to us" es="Escríbenos" pt-br="Escreva para nós" />
+	</a>
 </section>
 
 <style>
 	.contact-us {
 		background: var(--Primary-600);
+		color: var(--On-primary);
         padding: 20px 0;
         display: flex;
         align-items: center;
         justify-content: space-evenly;
-		margin: 40px 20px;
+		margin: 40px max(20px, 50% - 580px);
 		border-radius: 0.5rem;
 	}
 
@@ -31,32 +45,11 @@
 		margin: 0;
 	}
 
-	button {
-		padding: 1rem;
-		border: solid var(--Neutral-50) 0.25rem;
-		border-radius: 0.8rem;
-		font-size: 3rem;
-		color: var(--Neutral-50);
-		font-weight: bold;
-		line-height: 0;
-		width: 125px;
-		height: 125px;
-	}
-
-	button::after {
-		content: '↗';
-	}
-
-	button:hover {
-		rotate: 45deg;
-		border-radius: 50%;
-		background-color: var(--White);
-	}
-
-	button:active {
-		border-width: 0.5rem;
-		border-color: var(--Neutral-50);
-		box-shadow: 2px 2px 9px var(--Neutral-50);
+	/* look comes from cunctum-ui's .button; these undo the site's link reset */
+	.button {
+		text-decoration: none;
+		word-break: normal;
+		font-weight: 600;
 	}
 
 	@media (max-width: 768px) {
@@ -68,15 +61,6 @@
 
 		h2, p {
 			width: auto;
-		}
-
-		button {
-			width: 100%;
-		}
-
-		button:hover {
-			width: 125px;
-			height: 125px;
 		}
 	}
 

@@ -24,14 +24,9 @@ const { alt, isLogo } = Astro.props;
 		align-items: center;
 		justify-content: center;
 		cursor: pointer;
-		max-width: 300px;
 		gap: 0.5rem;
-		filter: drop-shadow(6px 4px 4px black);
 	}
 
-	.letters img {
-		max-height: 5rem;
-	}
 
 	/* Default: Animations paused */
 	#u,
@@ -102,62 +97,26 @@ const { alt, isLogo } = Astro.props;
 		}
 	}
 
-	/* MEDIA QUERIES */
-	@media (width <= 1200px) {
-		.letters {
-			max-width: 800px;
-		}
-		.letters img {
-			max-height: 5rem;
-		}
+	/* one ink that follows the theme */
+	.letters img {
+		height: clamp(2.25rem, 9vw, 7.5rem);
+		/* soft halo so it reads over any photo */
+		filter: drop-shadow(0 0 14px var(--Background));
 	}
 
-	@media (width <= 900px) {
-		.letters {
-			max-width: 250px;
-		}
-		.letters img {
-			max-height: 2.5rem;
+	:global(:root[data-theme='dark']) .letters img {
+		filter: invert(0.93) sepia(0.3) drop-shadow(0 0 14px var(--Background));
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme])) .letters img {
+			filter: invert(0.93) sepia(0.3) drop-shadow(0 0 14px var(--Background));
 		}
 	}
 
 	@media (width <= 600px) {
 		.letters {
-			max-width: 180px;
 			gap: 0.3rem;
-		}
-		.letters img {
-			height: 2rem;
-		}
-	}
-
-
-	/* Specific letter adjustments */
-	.letters #c {
-		width: 8.125rem;
-	}
-
-	@media (width <= 1200px) {
-		.letters #c {
-			width: 7rem;
-		}
-	}
-
-	@media (width <= 900px) {
-		.letters #c {
-			width: 5.5rem;
-		}
-	}
-
-	@media (width <= 600px) {
-		.letters #c {
-			width: 3.75rem;
-		}
-	}
-
-	@media (width <= 400px) {
-		.letters #c {
-			width: 3.2rem;
 		}
 	}
 </style>

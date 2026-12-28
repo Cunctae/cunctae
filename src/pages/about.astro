@@ -1,95 +1,139 @@
 ---
-import BaseLayout from '@layouts/BaseLayout.astro';
 import T from '@components/i18n/T.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ContactUs from '../sections/ContactUs.astro';
+
+// the path the project has taken, in order
+const journey = [
+	{
+		title: { en: 'Academic writing', es: 'Escritura académica', 'pt-br': 'Escrita acadêmica' },
+		text: { en: 'It began with papers.', es: 'Empezó con artículos.', 'pt-br': 'Começou com artigos.' },
+	},
+	{
+		title: { en: 'Brands', es: 'Marcas', 'pt-br': 'Marcas' },
+		text: { en: 'Then names, lettering and identity.', es: 'Luego nombres, letras e identidad.', 'pt-br': 'Depois nomes, letras e identidade.' },
+	},
+	{
+		title: { en: 'Software', es: 'Software', 'pt-br': 'Software' },
+		text: { en: 'Design systems, tools and apps.', es: 'Sistemas de diseño, herramientas y apps.', 'pt-br': 'Sistemas de design, ferramentas e apps.' },
+	},
+	{
+		title: { en: 'Everything else', es: 'Todo lo demás', 'pt-br': 'Todo o resto' },
+		text: { en: 'Poetry, pottery, sewing and other side hobbies.', es: 'Poesía, cerámica, costura y otros pasatiempos.', 'pt-br': 'Poesia, cerâmica, costura e outros passatempos.' },
+	},
+];
+
+// the Latin behind the names we use
+const names = [
+	{ name: 'Cunctae', meaning: { en: 'all of them', es: 'todas', 'pt-br': 'todas' } },
+	{ name: 'Cunctum', meaning: { en: 'the whole', es: 'el todo', 'pt-br': 'o todo' } },
+	{ name: 'Forma', meaning: { en: 'shape, mould', es: 'forma, molde', 'pt-br': 'forma, molde' } },
+	{ name: 'Tessera', meaning: { en: 'a mosaic tile', es: 'pieza de mosaico', 'pt-br': 'peça de mosaico' } },
+	{ name: 'Juncta', meaning: { en: 'joined together', es: 'unidas', 'pt-br': 'unidas' } },
+];
 ---
 
-<BaseLayout>
-	<section class="about-section">
-		<h1>
-			<T
-				en="Want to collab? be part of the team? both? Just text us!"
-				es="¿Quieres colaborar? ¿ser parte del equipo? ¿ambos?, ¡Escribenos!"
-				pt-br="Quer colaborar? fazer parte da equipe? ambos?, Escreve nos!"
-			/>
-		</h1>
-		<abbr
-			title="Click here to send an email"
-			data-title-en="Click here to send an email"
-			data-title-es="Haz clic aquí para enviar un correo electrónico"
-			data-title-pt-br="Clique aqui para enviar um email"
-		>
-			<a href="mailto:cunctae@gmail.com"> cunctae@gmail.com </a>
-		</abbr>
-
-		<article>
-			<p>
+<BaseLayout title="About">
+	<main class="page">
+		<section class="section">
+			<h1><T en="An open lab" es="Un laboratorio abierto" pt-br="Um laboratório aberto" /></h1>
+			<p class="lead">
 				<T
-					en={'Cunctae stands for "everything" and comes from Latin. Here we think this space as an open lab, we create, no matter what. This project has been on a strange journey, from academical paper creation, passing from brands creation and also software development, and other sideway hobbies Get in touch to be part of that journey.'}
-					es={'Cunctae significa "todo" y proviene del latín. Aquí pensamos en este espacio como un laboratorio abierto, creamos, no importa lo que pase. Este proyecto ha recorrido un camino extraño, desde la creación de artículos académicos, pasando por la creación de marcas y también el desarrollo de software, y otros hobbies secundarios. Ponte en contacto para ser parte de ese viaje.'}
-					pt-br={'Cunctae significa "tudo" e vem do latim. Aqui pensamos este espaço como um laboratório aberto, criamos, aconteça o que acontecer. Este projeto tem feito uma viagem estranha, desde a criação de trabalhos académicos, passando pela criação de marcas e também desenvolvimento de software, e outros passatempos paralelos.'}
+					en="Cunctae comes from Latin and stands for “everything”. Here we create, no matter what."
+					es="Cunctae viene del latín y significa “todo”. Aquí creamos, pase lo que pase."
+					pt-br="Cunctae vem do latim e significa “tudo”. Aqui criamos, aconteça o que acontecer."
 				/>
 			</p>
-		</article>
+			<p>
+				<T
+					en="It starts from seeing ourselves as one whole, so “cunctae” takes in all kinds of things. It is our way of bringing the humanities into the digital world. Nothing here needs to be code, and nobody has to ask for it: we try things to find out what they become."
+					es="Parte de vernos como una sola unidad, así que en “cunctae” cabe toda clase de cosas. Es nuestra forma de llevar las humanidades al mundo digital. Nada aquí tiene que ser código ni hace falta que alguien lo pida: probamos cosas para descubrir en qué se convierten."
+					pt-br="Parte de nos vermos como uma só unidade, então em “cunctae” cabe todo tipo de coisa. É a nossa forma de levar as humanidades para o mundo digital. Nada aqui precisa ser código nem que alguém peça: experimentamos para descobrir no que as coisas se transformam."
+				/>
+			</p>
+		</section>
 
+		<section class="section">
+			<h2><T en="The road so far" es="El camino hasta ahora" pt-br="O caminho até aqui" /></h2>
+			<ol class="tiles">
+				{
+					journey.map((step, i) => (
+						<li class="card">
+							<div class="card__content">
+								<span class="badge">0{i + 1}</span>
+								<h3>
+									<T {...step.title} />
+								</h3>
+								<p>
+									<T {...step.text} />
+								</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+			<a class="button button--outlined button--large" href="/work">
+				<T en="See the areas we have explored" es="Ver las áreas exploradas" pt-br="Ver as áreas exploradas" />
+			</a>
+		</section>
 
-	</section>
+		<section class="section">
+			<dl>
+				{
+					names.map((item) => (
+						<div>
+							<hr class="separator separator--horizontal" />
+							<dt>{item.name}</dt>
+							<dd>
+								<T {...item.meaning} />
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+		</section>
+	</main>
+	<ContactUs />
 </BaseLayout>
 
 <style>
-	.about-section {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		padding: 2rem;
-		gap: 1rem;
-		padding-top: 80px;
-		background-color: var(--Neutral-50);
-		min-height: 100vh;
-	}
-
-	h1 {
-		text-align: center;
-		color: var(--Neutral-600);
-		line-height: normal;
-	}
-
-	img.about-section-image {
-		border-radius: 0.5rem;
-	}
-
-	a {
+	.lead {
 		font-size: var(--H3);
-		transition: 0.2s ease-in-out;
+		color: var(--Text);
 	}
 
-	a:hover {
-		font-size: var(--H1);
-		font-weight: bold;
+	ol {
+		list-style: none;
+	}
+
+
+	.button {
+		display: inline-block;
 		text-decoration: none;
-		color: var(--Neutral-300);
-		text-shadow:
-			1px 1px 2px var(--Neutral-600),
-			0 0 1em var(--White),
-			0 0 0.2em var(--Neutral-600);
+		margin-top: 1.5rem;
 	}
 
-	a:active {
-		text-shadow:
-		1px 1px 2px var(--Neutral-600),
-			0 0 1em var(--White),
-			0 0 0.2em var(--Neutral-600);
+	dl {
+		max-width: 36rem;
+		margin: 3rem auto;
 	}
 
-	p {
-		font-size: var(--Body-18);
+	dl div {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		column-gap: 3rem;
+		padding-bottom: 1rem;
 	}
 
-	article {
-		max-width: 768px;
+	hr {
+		grid-column: 1 / -1;
+		margin: 1.25rem 0 2rem;
+
 	}
 
-	abbr {
-		all: unset;
+	dt {
+		font-size: var(--H3);
+		font-weight: 600;
 	}
 </style>
