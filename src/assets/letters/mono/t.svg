@@ -1,7 +1,0 @@
-<svg width="206" height="246" viewBox="0 0 206 246" fill="none" xmlns="http://www.w3.org/2000/svg">
-<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="206" height="246">
-
-<path d="M2.74878 44.8219V3.42917H182.619L192.403 13.2129V44.8219H126.174V222.434H71.235V44.8219H2.74878Z" fill="white"/>
-<path d="M86.4757 29.7832H17.0663V17.1455H168.524V29.7832H98.9073V209.735H86.4757V29.7832ZM110.303 41.385H179.919V5.54372H5.67071V41.385H75.0801V220.435H110.303V41.385ZM0.490906 46.5644V0.364349H185.099L205.197 21.7034V66.6603H135.58V245.71H91.2411L69.9003 225.615V66.6603H21.8317L0.490906 46.5644Z" fill="black" stroke="white" stroke-width="3"/>
-
-</mask><rect x="0" y="0" width="206" height="246" fill="#000" mask="url(#m)"/></svg>
