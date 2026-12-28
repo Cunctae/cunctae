@@ -5,9 +5,9 @@
 	"display": "standalone",
 	"start_url": "https://cunctae.com/",
 	"short_name": "Cunctae",
-	"theme_color": "#EDD07E",
+	"theme_color": "#9e2b25",
 	"description": "This is a collective that tries to undertand the meaning of all - cunctae.com",
-	"background_color": "#a30015",
+	"background_color": "#9e2b25",
 	"icons": [
 		{
 			"src": "/manifest/icon512.png",
