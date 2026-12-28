@@ -1,0 +1,102 @@
+---
+// Legal pages. To publish a new version, add src/content/legal/<doc>/<YYYY-MM-DD>/
+// with en.mdx, es.mdx and pt-br.mdx. Don't edit a published folder.
+import T from '@components/i18n/T.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('legal');
+	return ['privacy', 'terms'].flatMap((doc) => {
+		const own = entries.filter((entry) => entry.id.startsWith(`${doc}/`));
+		const versions = [...new Set(own.map((entry) => entry.id.split('/')[1]))].sort().reverse();
+		const path = (version: string, segment?: string) => ({
+			params: { doc, version: segment },
+			props: {
+				version,
+				versions,
+				files: own.filter((entry) => entry.id.split('/')[1] === version),
+			},
+		});
+		// /privacy is the latest; /privacy/<date> is permanent
+		return [path(versions[0]), ...versions.map((version) => path(version, version))];
+	});
+}
+
+interface Props {
+	version: string;
+	versions: string[];
+	files: CollectionEntry<'legal'>[];
+}
+
+const titles = {
+	privacy: { en: 'Privacy Policy', es: 'Política de privacidad', 'pt-br': 'Política de Privacidade' },
+	terms: { en: 'Terms of Use', es: 'Términos de uso', 'pt-br': 'Termos de Uso' },
+};
+
+const doc = Astro.params.doc as keyof typeof titles;
+const { version, versions, files } = Astro.props;
+const bodies = await Promise.all(
+	files.map(async (entry) => ({ lang: entry.id.split('/')[2], ...(await render(entry)) })),
+);
+const date = (value: string, lang: string) =>
+	new Date(value).toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<BaseLayout title={titles[doc].en}>
+	<main class="legal">
+		<h1><T {...titles[doc]} /></h1>
+		<p>
+			<T
+				en={`Version of ${date(version, 'en')}`}
+				es={`Versión del ${date(version, 'es')}`}
+				pt-br={`Versão de ${date(version, 'pt-BR')}`}
+			/>
+		</p>
+		{
+			bodies.map(({ lang, Content }) => (
+				<div data-t lang={lang}>
+					<Content />
+				</div>
+			))
+		}
+		{
+			versions.length > 1 && (
+				<nav>
+					<h2>
+						<T en="All versions" es="Todas las versiones" pt-br="Todas as versões" />
+					</h2>
+					<ul>
+						{versions.map((v) => (
+							<li>
+								<a href={`/${doc}/${v}`} aria-current={v === version ? 'page' : undefined}>
+									{v}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
+	</main>
+</BaseLayout>
+
+<style>
+	.legal {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 120px 20px 64px;
+	}
+
+	.legal :global(h2) {
+		font-size: var(--H3);
+		margin-top: 2rem;
+	}
+
+	/* the site reset removes list markers; legal text needs them */
+	.legal :global(div ul) {
+		list-style: disc;
+		padding-left: 1.5rem;
+		margin-top: 0.8em;
+	}
+</style>
